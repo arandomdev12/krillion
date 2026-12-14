@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f1">
+    <meta name="description" content="A daily dive into the rarest answers. Play Krillion.">
+    <title>Krillion — Daily Dive</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%9A%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Krillion home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>krillion</span>
+      </a>
+      <div class="topbar-actions">
+        <span class="edition"><span class="live-dot"></span> THE DAILY DIVE</span>
+        <button class="icon-button" id="help-button" aria-label="How to play" title="How to play">?</button>
+        <button class="icon-button" id="stats-button" aria-label="Your stats" title="Your stats">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M8 16v-4m5 4V8m5 8v-7" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow"><span id="puzzle-date"></span><span class="eyebrow-separator">·</span> PUZZLE <span id="puzzle-number"></span></p>
+        <h1>How deep can<br class="mobile-break"> you <span>dive?</span></h1>
+        <p class="subtitle">One question. Seven answers. How rare can you get?</p>
+      </section>
+
+      <section class="game-card" aria-labelledby="prompt-title">
+        <div class="card-top">
+          <div class="dive-label"><span class="dive-icon" aria-hidden="true">⌁</span> TODAY'S DIVE</div>
+          <div class="round-count"><span id="found-count">0</span><span class="count-divider">/</span>7 found</div>
+        </div>
+        <h2 id="prompt-title">Name something you might find in the ocean.</h2>
+        <p class="prompt-hint">The more unexpected your answer, the deeper you go.</p>
+
+        <form class="guess-form" id="guess-form" autocomplete="off">
+          <label class="sr-only" for="guess-input">Your answer</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="guess-input" name="guess" type="text" placeholder="Type an answer..." maxlength="50" autocapitalize="words" required>
+          <button type="submit" class="submit-button" aria-label="Submit answer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+          </button>
+        </form>
+        <p class="feedback" id="feedback" aria-live="polite">Start typing and trust your instincts.</p>
+
+        <div class="answers" id="answers" aria-label="Rarity tiers">
+          <div class="answer-row tier-1" data-tier="1">
+            <span class="tier-symbol">✦</span><span class="tier-name">ONE IN A KRILLION</span><span class="tier-answer" id="answer-1">???</span><span class="tier-status" aria-hidden="true">○</span>
+          </div>
+          <div class="answer-row tier-2" data-tier="2">
+            <span class="tier-symbol">✧</span><span class="tier-name">ABYSSAL</span><span class="tier-answer" id="answer-2">???</span><span class="tier-status" aria-hidden="true">○</span>
+          </div>
+          <div class="answer-row tier-3" data-tier="3">
+            <span class="tier-symbol">◆</span><span class="tier-name">DEEP SEA</span><span class="tier-answer" id="answer-3">???</span><span class="tier-status" aria-hidden="true">○</span>
+          </div>
+          <div class="answer-row tier-4" data-tier="4">
+            <span class="tier-symbol">◇</span><span class="tier-name">OPEN OCEAN</span><span class="tier-answer" id="answer-4">???</span><span class="tier-status" aria-hidden="true">○</span>
+          </div>
+          <div class="answer-row tier-5" data-tier="5">
+            <span class="tier-symbol">◈</span><span class="tier-name">COASTAL</span><span class="tier-answer" id="answer-5">???</span><span class="tier-status" aria-hidden="true">○</span>
+          </div>
+          <div class="answer-row tier-6" data-tier="6">
+            <span class="tier-symbol">◉</span><span class="tier-name">SHALLOW</span><span class="tier-answer" id="answer-6">???</span><span class="tier-status" aria-hidden="true">○</span>
+          </div>
+          <div class="answer-row tier-7" data-tier="7">
+            <span class="tier-symbol">●</span><span class="tier-name">PLANKTON</span><span class="tier-answer" id="answer-7">???</span><span class="tier-status" aria-hidden="true">○</span>
+          </div>
+        </div>
+
+        <div class="game-footer">
+          <span><span class="key-hint">ENTER</span> to guess</span>
+          <button id="give-up" class="text-button" type="button">Surface early <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <section class="under-card" aria-label="Game guide">
+        <div class="guide-item"><span class="guide-icon">〰</span><span><strong>Think sideways</strong><small>Obvious answers live up top.</small></span></div>
+        <div class="guide-item"><span class="guide-icon">◌</span><span><strong>Find all seven</strong><small>Every answer has a place.</small></span></div>
+        <div class="guide-item"><span class="guide-icon">↗</span><span><strong>Share your dive</strong><small>Compare scores with friends.</small></span></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Made for curious minds <span aria-hidden="true">✦</span></span>
+      <span>Same dive, new day.</span>
+    </footer>
+
+    <dialog id="modal" aria-labelledby="modal-title">
+      <button class="modal-close icon-button" id="modal-close" aria-label="Close dialog">×</button>
+      <div class="modal-kicker" id="modal-kicker">THE LOWDOWN</div>
+      <h2 id="modal-title">How to play</h2>
+      <div id="modal-content"></div>
+      <button class="modal-done" id="modal-done">Got it</button>
+    </dialog>
+    <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+  </body>
+</html>
